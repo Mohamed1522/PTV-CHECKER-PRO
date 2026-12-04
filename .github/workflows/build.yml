@@ -42,6 +42,20 @@ jobs:
           pip install --upgrade pip
           pip install buildozer cython==0.29.36
 
+      - name: Install Android SDK and AIDL
+        run: |
+          SDK="$HOME/.buildozer/android/platform/android-sdk"
+          mkdir -p "$SDK/cmdline-tools"
+          cd "$SDK/cmdline-tools"
+          curl -L -o tools.zip https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip
+          unzip -q tools.zip
+          mv cmdline-tools latest
+          mkdir -p "$SDK/tools/bin"
+          ln -sf "$SDK/cmdline-tools/latest/bin/sdkmanager" "$SDK/tools/bin/sdkmanager"
+          yes | "$SDK/tools/bin/sdkmanager" --sdk_root="$SDK" --licenses || true
+          "$SDK/tools/bin/sdkmanager" --sdk_root="$SDK" --install "platform-tools" "build-tools;38.0.0rc1"
+          test -x "$SDK/build-tools/38.0.0rc1/aidl" || { echo "AIDL introuvable"; exit 1; }
+
       - name: Build APK
         run: buildozer android debug
 
