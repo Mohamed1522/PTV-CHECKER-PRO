@@ -1,4 +1,3 @@
-
 name: Build Android APK
 
 on:
@@ -47,14 +46,18 @@ jobs:
           SDK="$HOME/.buildozer/android/platform/android-sdk"
           mkdir -p "$SDK/cmdline-tools"
           cd "$SDK/cmdline-tools"
+
           curl -L -o tools.zip https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip
+
           unzip -q tools.zip
           mv cmdline-tools latest
-          mkdir -p "$SDK/tools/bin"
-          
-          yes | "$SDK/tools/bin/sdkmanager" --sdk_root="$SDK" --licenses || true
-          "$SDK/tools/bin/sdkmanager" --sdk_root="$SDK" --install "platform-tools" "build-tools;35.0.0"
+
+          yes | "$SDK/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$SDK" --licenses || true
+
+          "$SDK/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$SDK" --install "platform-tools" "build-tools;35.0.0"
+
           test -x "$SDK/build-tools/35.0.0/aidl" || { echo "AIDL introuvable"; exit 1; }
+
       - name: Build APK
         run: buildozer android debug
 
