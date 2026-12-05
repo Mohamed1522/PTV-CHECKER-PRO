@@ -51,7 +51,7 @@ jobs:
           unzip -q tools.zip
           mv cmdline-tools latest
           mkdir -p "$SDK/tools/bin"
-          ln -sf "$SDK/cmdline-tools/latest/bin/sdkmanager" ""$SDK/cmdline-tools/latest/bin/sdkmanager""
+          
           yes | "$SDK/tools/bin/sdkmanager" --sdk_root="$SDK" --licenses || true
           "$SDK/tools/bin/sdkmanager" --sdk_root="$SDK" --install "platform-tools" "build-tools;35.0.0"
           test -x "$SDK/build-tools/38.0.0rc1/aidl" || { echo "AIDL introuvable"; exit 1; }
